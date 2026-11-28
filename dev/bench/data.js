@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1794365117189,
+  "lastUpdate": 1795879998190,
   "repoUrl": "https://github.com/Chris-Wolfgang/ICollection-Extensions",
   "entries": {
     "BenchmarkDotNet": [
@@ -2026,6 +2026,138 @@ window.BENCHMARK_DATA = {
             "value": 14300.980072021484,
             "unit": "ns",
             "range": "± 45.71367949855796"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com",
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "086f630ae4d74df22ec166b8b0c98854e4de428a",
+          "message": "build: target net11.0 in the library and unit tests (#422, 3/3) (#451)\n\n* build: target net11.0 in the library and unit tests (#422, 3/3)\n\nAppends net11.0 to the library and unit-test TargetFrameworks (one line),\nadds it to the unit tests' modern xunit.runner.visualstudio 3.0.1 slot,\nmoves global.json to SDK 11.0.100, updates the framework lists in the\nREADME, CONTRIBUTING, docfx and Copilot instructions, and adds a\nchangelog fragment. No target framework is removed.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* test(aot): drop the explicit ILCompiler 11.0.0 reference from Tests.Aot (#422)\n\nUnder SDK 11.0.100 (global.json in this PR) the net10.0 Tests.Aot publish\nfailed with 'The PrivateSdkAssemblies ItemGroup is required for\n_ComputeAssembliesToCompileToNative' from the explicit\nMicrosoft.DotNet.ILCompiler 11.0.0 package. Without it the SDK picks the\nTFM-matched ILCompiler 10.0.15, which already has the GHSA-p3jp-9v83-76w9 fix.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* test(aot): enable ICU in Tests.Aot so the culture tests can run (#422)\n\nWithout the explicit ILCompiler 11.0.0 reference, the TFM-matched\nILCompiler 10.0.15 enforces globalization-invariant mode, and the linked\nCultureInvarianceTests (tr-TR, de-DE, zh-CN, ...) failed 19 of 114 in the\nAOT smoke job with CultureNotFoundException.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-28T10:29:16-05:00",
+          "tree_id": "71deeed65699481fc2c00506b5e8c6ce0341e577",
+          "url": "https://github.com/Chris-Wolfgang/ICollection-Extensions/commit/086f630ae4d74df22ec166b8b0c98854e4de428a"
+        },
+        "date": 1795879997028,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.AddRange_fast_path_List_target",
+            "value": 1167.6975138982136,
+            "unit": "ns",
+            "range": "± 5.760214384357538"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.AddRange_slow_path_LinkedList_target",
+            "value": 13250.659805297852,
+            "unit": "ns",
+            "range": "± 90.39540923067935"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.IsEmpty_on_empty_collection",
+            "value": 0.1333791253467401,
+            "unit": "ns",
+            "range": "± 0.0271676923325132"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.IsEmpty_on_nonempty_collection",
+            "value": 0.3171762116253376,
+            "unit": "ns",
+            "range": "± 0.021783094215683682"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.IsNotEmpty_on_empty_collection",
+            "value": 0.0031321650991837182,
+            "unit": "ns",
+            "range": "± 0.0034387131558743203"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.IsNotEmpty_on_nonempty_collection",
+            "value": 0.29267468055089313,
+            "unit": "ns",
+            "range": "± 0.02398440552077682"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.RemoveRange_List_target",
+            "value": 37558.02284749349,
+            "unit": "ns",
+            "range": "± 161.869109684249"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.RemoveRange_LinkedList_target",
+            "value": 18799.51138305664,
+            "unit": "ns",
+            "range": "± 409.4288718583384"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.AddRangeIf_all_match",
+            "value": 3371.7726694742837,
+            "unit": "ns",
+            "range": "± 13.66397155398205"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.AddRangeIf_none_match",
+            "value": 978.9788373311361,
+            "unit": "ns",
+            "range": "± 1.8689734559015028"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.RemoveWhere_fast_path_HashSet_target",
+            "value": 10614.383560180664,
+            "unit": "ns",
+            "range": "± 79.71395080008834"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.RemoveWhere_slow_path_List_target",
+            "value": 29144.168619791668,
+            "unit": "ns",
+            "range": "± 94.45306325274444"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.ReplaceAll_List_target",
+            "value": 1197.9613450368245,
+            "unit": "ns",
+            "range": "± 1.7123789153828015"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.ReplaceAll_LinkedList_target",
+            "value": 28660.116739908855,
+            "unit": "ns",
+            "range": "± 212.5161767424162"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.AddIfNotContains_single_fast_path_HashSet_target",
+            "value": 12418.481257120768,
+            "unit": "ns",
+            "range": "± 120.19871377055564"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.AddIfNotContains_single_slow_path_List_target",
+            "value": 34505.54921468099,
+            "unit": "ns",
+            "range": "± 88.06479250747118"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.AddIfNotContains_many_HashSet_target",
+            "value": 12564.904179890951,
+            "unit": "ns",
+            "range": "± 36.557266269990045"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.AddIfNotContains_many_List_target",
+            "value": 36913.681396484375,
+            "unit": "ns",
+            "range": "± 147.29381250019213"
           }
         ]
       }
