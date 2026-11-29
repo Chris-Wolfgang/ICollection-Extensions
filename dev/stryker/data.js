@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795356958640,
+  "lastUpdate": 1795933162554,
   "repoUrl": "https://github.com/Chris-Wolfgang/ICollection-Extensions",
   "entries": {
     "Mutation score": [
@@ -237,6 +237,33 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/Chris-Wolfgang/ICollection-Extensions/commit/461150475520fa6ab56822ab88a95a0082ea9384"
         },
         "date": 1795356955047,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "Mutation score (tests/Wolfgang.Extensions.ICollection.Tests.Unit)",
+            "value": 100,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang",
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "086f630ae4d74df22ec166b8b0c98854e4de428a",
+          "message": "build: target net11.0 in the library and unit tests (#422, 3/3) (#451)\n\n* build: target net11.0 in the library and unit tests (#422, 3/3)\n\nAppends net11.0 to the library and unit-test TargetFrameworks (one line),\nadds it to the unit tests' modern xunit.runner.visualstudio 3.0.1 slot,\nmoves global.json to SDK 11.0.100, updates the framework lists in the\nREADME, CONTRIBUTING, docfx and Copilot instructions, and adds a\nchangelog fragment. No target framework is removed.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* test(aot): drop the explicit ILCompiler 11.0.0 reference from Tests.Aot (#422)\n\nUnder SDK 11.0.100 (global.json in this PR) the net10.0 Tests.Aot publish\nfailed with 'The PrivateSdkAssemblies ItemGroup is required for\n_ComputeAssembliesToCompileToNative' from the explicit\nMicrosoft.DotNet.ILCompiler 11.0.0 package. Without it the SDK picks the\nTFM-matched ILCompiler 10.0.15, which already has the GHSA-p3jp-9v83-76w9 fix.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* test(aot): enable ICU in Tests.Aot so the culture tests can run (#422)\n\nWithout the explicit ILCompiler 11.0.0 reference, the TFM-matched\nILCompiler 10.0.15 enforces globalization-invariant mode, and the linked\nCultureInvarianceTests (tr-TR, de-DE, zh-CN, ...) failed 19 of 114 in the\nAOT smoke job with CultureNotFoundException.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-28T15:29:16Z",
+          "url": "https://github.com/Chris-Wolfgang/ICollection-Extensions/commit/086f630ae4d74df22ec166b8b0c98854e4de428a"
+        },
+        "date": 1795933159065,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
