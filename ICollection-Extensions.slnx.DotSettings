@@ -1,0 +1,68 @@
+<wpf:ResourceDictionary xml:space="preserve" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:ss="urn:shemas-jetbrains-com:settings-storage-xaml" xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+	<!--
+	  ReSharper InspectCode noise-floor (#197). Copied from the fleet profile first
+	  proven on Extensions-Logging-Data (#136) and also used by Hawsey; the pr.yaml
+	  `inspectcode` job passes no profile, so InspectCode loads this solution-shared
+	  layer (<solution file>.DotSettings) automatically.
+
+	  Purpose: silence InspectCode inspections that are either (a) already covered
+	  and gated by the build's Roslyn analyzer stack (Meziantou, SonarAnalyzer,
+	  Roslynator, AsyncFixer, VS.Threading, BannedApiAnalyzers, .NET SDK analyzers,
+	  PublicApiAnalyzers) — double-reporting them here adds no signal — or (b) known
+	  false positives on a multi-TFM layout. The goal is 0 noise findings
+	  on a clean main so the first error after the job lands is always actionable.
+
+	  Only error-severity findings gate merge (pr.yaml `inspectcode` job); these
+	  entries drop the corresponding warnings from Code Scanning entirely.
+
+	  This is the proving-ground profile for the canonical repo-template rollout
+	  (repo-template#431). Keep additions justified and grouped.
+	-->
+
+	<!-- Redundant-code style rules — covered in-build by Roslynator / IDE00xx and
+	     .editorconfig. RedundantUsingDirective in particular is a FALSE POSITIVE on
+	     the src library project: implicit usings are off on every TFM, and some
+	     explicit usings are needed only on net462/netstandard2.0/2.1, so they look
+	     redundant to InspectCode (which analyses a single TFM). -->
+	<s:String x:Key="/Default/CodeInspection/Highlighting/InspectionSeverities/=RedundantUsingDirective/@EntryIndexedValue">DO_NOT_SHOW</s:String>
+	<s:String x:Key="/Default/CodeInspection/Highlighting/InspectionSeverities/=RedundantNameQualifier/@EntryIndexedValue">DO_NOT_SHOW</s:String>
+	<s:String x:Key="/Default/CodeInspection/Highlighting/InspectionSeverities/=RedundantCast/@EntryIndexedValue">DO_NOT_SHOW</s:String>
+
+	<!-- Nullability — owned by the Roslyn nullable reference-type analysis, not R#.
+	     The *AccordingTo(Nullable)APIContract rules flag defensive null-checks on
+	     non-null-annotated parameters; those checks are INTENTIONAL in a library that
+	     is called from nullable-oblivious / older-TFM code where callers can still
+	     pass null despite the annotation. -->
+	<s:String x:Key="/Default/CodeInspection/Highlighting/InspectionSeverities/=ReturnTypeCanBeNotNullable/@EntryIndexedValue">DO_NOT_SHOW</s:String>
+	<s:String x:Key="/Default/CodeInspection/Highlighting/InspectionSeverities/=RedundantNullableFlowAttribute/@EntryIndexedValue">DO_NOT_SHOW</s:String>
+	<s:String x:Key="/Default/CodeInspection/Highlighting/InspectionSeverities/=NullnessAnnotationConflictWithJetBrainsAnnotations/@EntryIndexedValue">DO_NOT_SHOW</s:String>
+	<s:String x:Key="/Default/CodeInspection/Highlighting/InspectionSeverities/=NullCoalescingConditionIsAlwaysNotNullAccordingToAPIContract/@EntryIndexedValue">DO_NOT_SHOW</s:String>
+	<s:String x:Key="/Default/CodeInspection/Highlighting/InspectionSeverities/=ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract/@EntryIndexedValue">DO_NOT_SHOW</s:String>
+	<s:String x:Key="/Default/CodeInspection/Highlighting/InspectionSeverities/=ConditionalAccessQualifierIsNonNullableAccordingToAPIContract/@EntryIndexedValue">DO_NOT_SHOW</s:String>
+
+	<!-- Public-API false positive: R# cannot see external consumers of a library's
+	     public auto-properties, so it reports them as unused (.Global variant). -->
+	<s:String x:Key="/Default/CodeInspection/Highlighting/InspectionSeverities/=UnusedAutoPropertyAccessor_002EGlobal/@EntryIndexedValue">DO_NOT_SHOW</s:String>
+
+	<!-- PublicApiAnalyzers diagnostics re-run by InspectCode. .editorconfig raises
+	     RS0016 and RS0037 to warning, so the Release build (warnings as errors) already
+	     gates them; InspectCode cannot see the PublicAPI.*.txt files and reports them
+	     on every public member. Suppress only the InspectCode double-report.
+
+	     Not suppressed here, unlike the Extensions-Logging-Data / Hawsey profile:
+	     MA0009, S3267, S3220 and S2068. They stay at the `suggestion` severity that
+	     .editorconfig gives every analyzer, so the build does not gate them and
+	     InspectCode is the only check that reports them (S2068 is the hard-coded
+	     credential check). Add them here only after .editorconfig raises them to
+	     warning. -->
+	<s:String x:Key="/Default/CodeInspection/Highlighting/InspectionSeverities/=RS0016/@EntryIndexedValue">DO_NOT_SHOW</s:String>
+	<s:String x:Key="/Default/CodeInspection/Highlighting/InspectionSeverities/=RS0037/@EntryIndexedValue">DO_NOT_SHOW</s:String>
+
+	<!-- BCL polyfill: Compatibility/TrimAnnotations.cs declares System.Diagnostics.CodeAnalysis
+	     .RequiresUnreferencedCodeAttribute for net462 / netstandard2.x, and it MUST live in the
+	     BCL namespace (the trimmer matches it by full name), so CheckNamespace can never be
+	     satisfied there. The in-file `ReSharper disable once CheckNamespace` is not honoured by
+	     the Linux InspectCode run (code-scanning alerts 78 and 349, #240, #398), so the file is in
+	     the "file masks to skip" list, which InspectCode does not inspect. One file, by name. -->
+	<s:Boolean x:Key="/Default/CodeInspection/ExcludedFiles/FileMasksToSkip/=TrimAnnotations_002Ecs/@EntryIndexedValue">True</s:Boolean>
+</wpf:ResourceDictionary>
