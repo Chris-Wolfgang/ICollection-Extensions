@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795933162554,
+  "lastUpdate": 1796537888220,
   "repoUrl": "https://github.com/Chris-Wolfgang/ICollection-Extensions",
   "entries": {
     "Mutation score": [
@@ -264,6 +264,33 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/Chris-Wolfgang/ICollection-Extensions/commit/086f630ae4d74df22ec166b8b0c98854e4de428a"
         },
         "date": 1795933159065,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "Mutation score (tests/Wolfgang.Extensions.ICollection.Tests.Unit)",
+            "value": 100,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang",
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "4d746d4fed245235062f5b831f2d42e0ae5d1d65",
+          "message": "build(deps): bump the net8.0+ xunit.runner.visualstudio refs to 4.0.2 (#464)\n\nDependabot never offers this bump (it checks the runner against net462-net471\nin Tests.Unit). Older-slot pins [2.8.2] and [2.4.5] are unchanged.\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-05T17:16:06Z",
+          "url": "https://github.com/Chris-Wolfgang/ICollection-Extensions/commit/4d746d4fed245235062f5b831f2d42e0ae5d1d65"
+        },
+        "date": 1796537884343,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
