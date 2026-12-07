@@ -10,6 +10,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 <!-- Not edited by hand: `scripts/changelog.ps1 assemble` builds each release section from
      changelog/unreleased/ fragments (see changelog/unreleased/README.md). -->
 
+## [0.4.0] - 2026-12-07
+
+### Added
+
+- The package now declares itself trim- and Native-AOT-compatible (`IsAotCompatible`/`IsTrimmable`) on net8.0 and later, so trimmed and AOT-published apps get no warnings from it. (#322)
+- The package now also ships a net11.0 build, and the unit tests run on .NET 11. The repository builds with the .NET 11 SDK (global.json); no target framework is removed. (#422)
+
+### Fixed
+
+- The NuGet package no longer ships a stray `content/icon.ico` file (copied into `packages.config` projects); the package icon is unchanged. (#321)
+- The NuGet package no longer asks you to accept its MIT licence when you install it. (#370)
+
+### Documentation
+
+- Add a "Verifying the Build" guide (`docs/REPRODUCIBLE-BUILD.md`) and a README "Verify the Build" link describing how to rebuild a release and compare it, including the known limits. (#300)
+- Document the per-release `reproducible-build-manifest.json` (expected SHA-256 of every shipped assembly, symbol file and package), packing with `SOURCE_DATE_EPOCH` in UTC so a rebuilt `.nupkg` can match byte for byte, and how a third party publishes a signed rebuild-verification attestation (`docs/REPRODUCIBLE-BUILD.md`). (#187)
+- XML documentation now states when `NotSupportedException` is actually thrown on a read-only collection, documents that the bulk `AddIfNotContains` is safe to call with the same instance for both arguments, and the `IsEmpty`/`IsNotEmpty` examples no longer call undefined helpers. (#317)
+
+### Internal
+
+- The hand-written AOT smoke console app is gone; the Native AOT check now runs the whole unit suite through `Tests.Aot` instead. (#463)
+- Multi-TFM projects no longer use implicit or global usings; every source file declares its `using` directives explicitly so they are required on every target framework. (#276)
+- Silence a false-positive InspectCode redundant-using finding in `ICollectionExtensions.cs`; the usings are required on every target framework. (#295)
+- The library, test and benchmark projects now use the `LangVersion` set in `Directory.Build.props` (`latestMajor`) instead of overriding it with `latest`. (#320)
+- `dotnet pack` now validates the package against the last published version (0.3.1), so an unintended breaking change or dropped target framework fails the release build. (#323)
+- Re-audited every Stryker disable in `ICollectionExtensions`: three null guards whose mutants were wrongly marked equivalent are now under test, and the two remaining guard disables no longer hide their condition mutants. (#318)
+
 ## [0.3.1] - 2026-06-01
 
 Polish release. The public API and runtime behavior are unchanged from
@@ -171,7 +198,8 @@ Initial public NuGet release.
 - README content packaged into the NuGet `.nupkg` so it renders on the
   package's nuget.org page.
 
-[Unreleased]: https://github.com/Chris-Wolfgang/ICollection-Extensions/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/Chris-Wolfgang/ICollection-Extensions/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/Chris-Wolfgang/ICollection-Extensions/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/Chris-Wolfgang/ICollection-Extensions/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/Chris-Wolfgang/ICollection-Extensions/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/Chris-Wolfgang/ICollection-Extensions/releases/tag/v0.2.0
