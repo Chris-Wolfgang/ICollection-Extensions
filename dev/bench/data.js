@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795879998190,
+  "lastUpdate": 1796665135592,
   "repoUrl": "https://github.com/Chris-Wolfgang/ICollection-Extensions",
   "entries": {
     "BenchmarkDotNet": [
@@ -2158,6 +2158,138 @@ window.BENCHMARK_DATA = {
             "value": 36913.681396484375,
             "unit": "ns",
             "range": "± 147.29381250019213"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com",
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "00982623615de242626d4aeee3acbc84a9649582",
+          "message": "Release v0.4.0 — net11.0 target and AOT/trim compatibility (#465)\n\n* release: v0.4.0\n\nBump Wolfgang.Extensions.ICollection 0.3.1 -> 0.4.0 and assemble the\nCHANGELOG from the 13 changelog/unreleased fragments. Minor bump per the\n0.x release policy (every 0.x release bumps the minor); the delta also\nadds a net11.0 target and AOT/trim compatibility. Public API unchanged\n(PublicAPI.Unshipped.txt was empty); AssemblyVersion stays pinned at\n1.0.0.0; PackageValidationBaselineVersion stays 0.3.1.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* ci: re-run checks with the no-changelog label\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T12:35:09-05:00",
+          "tree_id": "e520258fe3f5e67c77ee91c44dfdeaa1df3ed7e5",
+          "url": "https://github.com/Chris-Wolfgang/ICollection-Extensions/commit/00982623615de242626d4aeee3acbc84a9649582"
+        },
+        "date": 1796665134079,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.AddRange_fast_path_List_target",
+            "value": 708.0776875813802,
+            "unit": "ns",
+            "range": "± 13.287934051738281"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.AddRange_slow_path_LinkedList_target",
+            "value": 9180.086385091146,
+            "unit": "ns",
+            "range": "± 327.17458295015825"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.IsEmpty_on_empty_collection",
+            "value": 0,
+            "unit": "ns",
+            "range": "± 0"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.IsEmpty_on_nonempty_collection",
+            "value": 0.00019989411036173502,
+            "unit": "ns",
+            "range": "± 0.00034622675528030546"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.IsNotEmpty_on_empty_collection",
+            "value": 0.002923306698600451,
+            "unit": "ns",
+            "range": "± 0.00506331572808242"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.IsNotEmpty_on_nonempty_collection",
+            "value": 0.010065517698725065,
+            "unit": "ns",
+            "range": "± 0.016277234599186157"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.RemoveRange_List_target",
+            "value": 20973.753936767578,
+            "unit": "ns",
+            "range": "± 4.232484540994715"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.RemoveRange_LinkedList_target",
+            "value": 12567.183970133463,
+            "unit": "ns",
+            "range": "± 45.33762596306427"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.AddRangeIf_all_match",
+            "value": 1914.2457936604817,
+            "unit": "ns",
+            "range": "± 88.66665751128832"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.AddRangeIf_none_match",
+            "value": 528.2879778544108,
+            "unit": "ns",
+            "range": "± 2.4069975815366624"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.RemoveWhere_fast_path_HashSet_target",
+            "value": 5355.283612569173,
+            "unit": "ns",
+            "range": "± 78.79220817766489"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.RemoveWhere_slow_path_List_target",
+            "value": 15556.066711425781,
+            "unit": "ns",
+            "range": "± 298.12816673484787"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.ReplaceAll_List_target",
+            "value": 687.4033438364664,
+            "unit": "ns",
+            "range": "± 14.577134286773672"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.ReplaceAll_LinkedList_target",
+            "value": 20370.256093343098,
+            "unit": "ns",
+            "range": "± 299.24955342083877"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.AddIfNotContains_single_fast_path_HashSet_target",
+            "value": 6235.201517740886,
+            "unit": "ns",
+            "range": "± 452.3674675297699"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.AddIfNotContains_single_slow_path_List_target",
+            "value": 15703.922658284506,
+            "unit": "ns",
+            "range": "± 61.30044701635532"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.AddIfNotContains_many_HashSet_target",
+            "value": 7713.920761108398,
+            "unit": "ns",
+            "range": "± 195.62573302486098"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.AddIfNotContains_many_List_target",
+            "value": 16284.665059407553,
+            "unit": "ns",
+            "range": "± 716.8384609476116"
           }
         ]
       }
