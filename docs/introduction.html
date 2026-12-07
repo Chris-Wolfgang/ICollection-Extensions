@@ -16,7 +16,7 @@
       <meta name="docfx:rel" content="../">
       
       
-      <meta name="docfx:docurl" content="https://github.com/Chris-Wolfgang/ICollection-Extensions/blob/main/docfx_project/docs/introduction.md/#L1">
+      <meta name="docfx:docurl" content="https://github.com/Chris-Wolfgang/ICollection-Extensions/blob/v0.4.0/docfx_project/docs/introduction.md/#L1">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -108,14 +108,15 @@
 <ul>
 <li><strong><code>.NET Standard 2.0</code></strong> — covers <code>.NET Framework 4.6.1+</code>, <code>.NET Core 2.0+</code>, Mono, Xamarin</li>
 <li><strong><code>.NET Standard 2.1</code></strong> — picks up the BCL improvements available since 2019</li>
-<li><strong><code>.NET 8.0</code></strong> — current LTS</li>
-<li><strong><code>.NET 9.0</code></strong> — latest released runtime</li>
-<li><strong><code>.NET 10.0</code></strong> — active LTS branch</li>
+<li><strong><code>.NET 8.0</code></strong> — LTS</li>
+<li><strong><code>.NET 9.0</code></strong> — STS; Microsoft support ended in May 2026 (the target is still shipped, and <code>net8.0</code> assets would serve it anyway)</li>
+<li><strong><code>.NET 10.0</code></strong> — LTS</li>
+<li><strong><code>.NET 11.0</code></strong> — STS, the latest release</li>
 </ul>
 <h2 id="whats-included">What's Included</h2>
 <h3 id="bulk-additions">Bulk additions</h3>
 <ul>
-<li><strong><code>AddRange(this ICollection&lt;T&gt;, IEnumerable&lt;T&gt;)</code></strong> — appends every item; pre-allocates <code>List&lt;T&gt;</code> capacity when the source exposes <code>Count</code>.</li>
+<li><strong><code>AddRange(this ICollection&lt;T&gt;, IEnumerable&lt;T&gt;)</code></strong> — appends every item; pre-allocates capacity when the target is a <code>List&lt;T&gt;</code> and <code>items</code> exposes <code>Count</code> (implements <code>ICollection&lt;T&gt;</code>).</li>
 <li><strong><code>AddRangeIf(this ICollection&lt;T&gt;, IEnumerable&lt;T&gt;, Func&lt;T, bool&gt;)</code></strong> — appends items that satisfy a predicate.</li>
 <li><strong><code>AddIfNotContains(this ICollection&lt;T&gt;, T) -&gt; bool</code></strong> — adds a single item only if it's not already present; returns whether the add happened. Uses <code>ISet&lt;T&gt;.Add</code> as a single-lookup fast path for set consumers.</li>
 <li><strong><code>AddIfNotContains(this ICollection&lt;T&gt;, IEnumerable&lt;T&gt;) -&gt; int</code></strong> — bulk overload; returns the count actually added.</li>
@@ -150,7 +151,7 @@
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Chris-Wolfgang/ICollection-Extensions/blob/main/docfx_project/docs/introduction.md/#L1" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Chris-Wolfgang/ICollection-Extensions/blob/v0.4.0/docfx_project/docs/introduction.md/#L1" class="edit-link">Edit this page</a>
         </div>
 
         <div class="next-article d-print-none border-top" id="nextArticle"></div>

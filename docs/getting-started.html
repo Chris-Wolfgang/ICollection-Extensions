@@ -16,7 +16,7 @@
       <meta name="docfx:rel" content="../">
       
       
-      <meta name="docfx:docurl" content="https://github.com/Chris-Wolfgang/ICollection-Extensions/blob/main/docfx_project/docs/getting-started.md/#L1">
+      <meta name="docfx:docurl" content="https://github.com/Chris-Wolfgang/ICollection-Extensions/blob/v0.4.0/docfx_project/docs/getting-started.md/#L1">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -301,7 +301,7 @@ lock (lockObject)
 <h3 id="performance">Performance</h3>
 <p>The methods include fast paths where it matters:</p>
 <ul>
-<li><strong><code>AddRange</code></strong> pre-allocates <code>List&lt;T&gt;.Capacity</code> when the source exposes <code>Count</code>, avoiding the amortised-doubling growth path</li>
+<li><strong><code>AddRange</code></strong> pre-allocates <code>List&lt;T&gt;.Capacity</code> when the target is a <code>List&lt;T&gt;</code> and <code>items</code> exposes <code>Count</code> (implements <code>ICollection&lt;T&gt;</code>), avoiding the amortised-doubling growth path</li>
 <li><strong><code>RemoveWhere</code></strong> delegates to <code>HashSet&lt;T&gt;.RemoveWhere(Predicate&lt;T&gt;)</code> when the receiver is a <code>HashSet&lt;T&gt;</code> (skips the temp-list allocation)</li>
 <li><strong><code>AddIfNotContains(T)</code></strong> delegates to <code>ISet&lt;T&gt;.Add</code> when the receiver is any <code>ISet&lt;T&gt;</code> (single lookup instead of <code>Contains</code> + <code>Add</code>)</li>
 </ul>
@@ -328,7 +328,7 @@ collection.AddRange(Enumerable.Empty&lt;string&gt;());   // No exception, collec
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Chris-Wolfgang/ICollection-Extensions/blob/main/docfx_project/docs/getting-started.md/#L1" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Chris-Wolfgang/ICollection-Extensions/blob/v0.4.0/docfx_project/docs/getting-started.md/#L1" class="edit-link">Edit this page</a>
         </div>
 
         <div class="next-article d-print-none border-top" id="nextArticle"></div>

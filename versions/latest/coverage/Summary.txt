@@ -1,23 +1,42 @@
 Summary
-  Generated on: 6/18/2026 - 11:10:23 PM
-  Coverage date: 6/18/2026 - 11:10:19 PM
-  Parser: Cobertura
-  Assemblies: 1
-  Classes: 1
-  Files: 1
+  Generated on: 12/7/2026 - 11:36:35 PM
+  Coverage date: 12/7/2026 - 11:36:31 PM - 12/7/2026 - 11:36:34 PM
+  Parser: MultiReport (4x Cobertura)
+  Assemblies: 5
+  Classes: 12
+  Files: 11
   Line coverage: 100%
-  Covered lines: 69
+  Covered lines: 914
   Uncovered lines: 0
-  Coverable lines: 69
-  Total lines: 581
-  Branch coverage: 100% (58 of 58)
-  Covered branches: 58
-  Total branches: 58
-  Method coverage: 100% (9 of 9)
-  Full method coverage: 100% (9 of 9)
-  Covered methods: 9
-  Fully covered methods: 9
-  Total methods: 9
+  Coverable lines: 914
+  Total lines: 2810
+  Branch coverage: 88.2% (113 of 128)
+  Covered branches: 113
+  Total branches: 128
+  Method coverage: 100% (148 of 148)
+  Full method coverage: 100% (148 of 148)
+  Covered methods: 148
+  Fully covered methods: 148
+  Total methods: 148
 
-Wolfgang.Extensions.ICollection                            100%
-  Wolfgang.Extensions.ICollection.ICollectionExtensions    100%
+Wolfgang.Extensions.ICollection                                               100%
+  Wolfgang.Extensions.ICollection.ICollectionExtensions                       100%
+
+Wolfgang.Extensions.ICollection.Tests.Concurrency                             100%
+  Wolfgang.Extensions.ICollection.Tests.Concurrency.ConcurrencyStressTests    100%
+
+Wolfgang.Extensions.ICollection.Tests.DocExamples                             100%
+  Wolfgang.Extensions.ICollection.Tests.DocExamples.DocExample                100%
+  Wolfgang.Extensions.ICollection.Tests.DocExamples.DocExampleCompiler        100%
+  Wolfgang.Extensions.ICollection.Tests.DocExamples.DocExampleSource          100%
+  Wolfgang.Extensions.ICollection.Tests.DocExamples.DocExampleTests           100%
+
+Wolfgang.Extensions.ICollection.Tests.Fuzz                                    100%
+  Wolfgang.Extensions.ICollection.Tests.Fuzz.FuzzProperties                   100%
+  Wolfgang.Extensions.ICollection.Tests.Fuzz.FuzzReplay                       100%
+  Wolfgang.Extensions.ICollection.Tests.Fuzz.FuzzReplayTests                  100%
+
+Wolfgang.Extensions.ICollection.Tests.Unit                                    100%
+  Wolfgang.Extensions.ICollection.Tests.Unit.AllocationTests                  100%
+  Wolfgang.Extensions.ICollection.Tests.Unit.CultureInvarianceTests           100%
+  Wolfgang.Extensions.ICollection.Tests.Unit.ICollectionExtensionsTests       100%

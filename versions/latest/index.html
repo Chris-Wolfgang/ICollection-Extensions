@@ -16,7 +16,7 @@
       <meta name="docfx:rel" content="">
       
       
-      <meta name="docfx:docurl" content="https://github.com/Chris-Wolfgang/ICollection-Extensions/blob/main/docfx_project/index.md/#L1">
+      <meta name="docfx:docurl" content="https://github.com/Chris-Wolfgang/ICollection-Extensions/blob/v0.4.0/docfx_project/index.md/#L1">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -117,10 +117,10 @@ numbers.IsNotEmpty();                                      // → true
 <li>✅ <strong>9 extension methods</strong> — <code>AddRange</code>, <code>AddRangeIf</code>, <code>RemoveRange</code>, <code>RemoveWhere</code>, <code>ReplaceAll</code>, <code>AddIfNotContains</code> (single + bulk), <code>IsEmpty</code>, <code>IsNotEmpty</code></li>
 <li>✅ <strong>Fast paths where it matters</strong> — <code>List&lt;T&gt;</code> capacity pre-allocation for <code>AddRange</code>; <code>HashSet&lt;T&gt;.RemoveWhere</code> for <code>RemoveWhere</code>; <code>ISet&lt;T&gt;.Add</code> for <code>AddIfNotContains</code> (single lookup vs. <code>Contains</code> + <code>Add</code>)</li>
 <li>✅ <strong>Self-aliasing is safe</strong> — <code>list.AddRange(list)</code>, <code>list.ReplaceAll(list)</code>, <code>list.RemoveRange(list)</code>, and <code>list.AddRangeIf(list, predicate)</code> all guard against the mutate-during-enumerate contract</li>
-<li>✅ <strong>Multi-framework support</strong> — <code>netstandard2.0</code>, <code>netstandard2.1</code>, <code>net8.0</code>, <code>net9.0</code>, <code>net10.0</code></li>
+<li>✅ <strong>Multi-framework support</strong> — <code>netstandard2.0</code>, <code>netstandard2.1</code>, <code>net8.0</code>, <code>net9.0</code>, <code>net10.0</code>, <code>net11.0</code></li>
 <li>✅ <strong>Zero runtime dependencies</strong> — Just the .NET BCL</li>
 <li>✅ <strong>Well documented</strong> — Comprehensive XML documentation, examples, and CHANGELOG</li>
-<li>✅ <strong>Unit tested</strong> — 77 tests across 13 TFMs; CI enforces 90% line coverage</li>
+<li>✅ <strong>Unit tested</strong> — the suite runs on 14 test TFMs (.NET Framework 4.6.2 through .NET 11); CI enforces 90% line coverage</li>
 </ul>
 <h3 id="license">License</h3>
 <p>MIT License — see <a href="https://github.com/Chris-Wolfgang/ICollection-Extensions/blob/main/LICENSE">LICENSE</a> for details.</p>
@@ -128,7 +128,7 @@ numbers.IsNotEmpty();                                      // → true
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Chris-Wolfgang/ICollection-Extensions/blob/main/docfx_project/index.md/#L1" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Chris-Wolfgang/ICollection-Extensions/blob/v0.4.0/docfx_project/index.md/#L1" class="edit-link">Edit this page</a>
         </div>
 
         <div class="next-article d-print-none border-top" id="nextArticle"></div>
