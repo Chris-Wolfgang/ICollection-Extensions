@@ -32,7 +32,7 @@
 		<!-- The AOT (source-generated) edition of xUnit.net v3: test discovery, theory data and attribute
 		     configuration are resolved at build time, so no reflection is needed at run time. The plain
 		     `xunit.v3` package is reflection-based and cannot run under Native AOT. Requires net9.0+ and C#. -->
-		<PackageReference Include="xunit.v3.aot" Version="4.0.3" />
+		<PackageReference Include="xunit.v3.aot" Version="4.0.4" />
 		<!-- No explicit Microsoft.DotNet.ILCompiler reference: the SDK picks the ILCompiler that matches
 		     this project's TargetFramework (10.0.15 on SDK 11.0.100, which carries the GHSA-p3jp-9v83-76w9
 		     fix). An explicit 11.0.0 package on a net10.0 project fails the AOT publish under SDK 11. -->
