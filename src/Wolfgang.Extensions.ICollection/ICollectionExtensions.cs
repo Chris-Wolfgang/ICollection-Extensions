@@ -393,12 +393,20 @@ public static class ICollectionExtensions
     /// <paramref name="predicate"/>.
     /// </exception>
     /// <remarks>
-    /// Matching items are materialised into a temporary list before
-    /// removal so the underlying collection can be mutated safely without
-    /// invalidating the enumerator. When <paramref name="source"/> is a
-    /// <see cref="HashSet{T}"/> the call delegates to the native
-    /// <see cref="HashSet{T}.RemoveWhere(System.Predicate{T})"/>, which
-    /// skips the temporary-list allocation.
+    /// <para>
+    /// <paramref name="predicate"/> is evaluated for every item before anything is removed, so
+    /// if it throws, <paramref name="source"/> is left unchanged.
+    /// </para>
+    /// <para>
+    /// When <paramref name="source"/> is an <see cref="IList{T}"/> (including
+    /// <see cref="List{T}"/>), exactly the matched positions are removed and the remaining items
+    /// keep their order; a <see cref="List{T}"/> is compacted in a single O(n) pass. When
+    /// <paramref name="source"/> is a <see cref="HashSet{T}"/> the call delegates to the native
+    /// <see cref="HashSet{T}.RemoveWhere(System.Predicate{T})"/>. Any other collection is
+    /// updated through <see cref="ICollection{T}.Remove(T)"/>, which removes an item
+    /// <em>equal</em> to each match: if such a collection can hold distinct items that compare
+    /// equal, the item removed may be an equal one rather than the one that matched.
+    /// </para>
     /// </remarks>
     public static int RemoveWhere<T>(this ICollection<T> source, Func<T, bool> predicate)
     {
@@ -420,12 +428,7 @@ public static class ICollectionExtensions
         }
 
         // Fast path: HashSet<T> already exposes a native RemoveWhere that
-        // avoids the temp-list allocation + second pass below. We don't
-        // special-case List<T>.RemoveAll (which has shipped since .NET
-        // Framework 2.0) because the generic two-pass pattern handles
-        // every other ICollection<T> uniformly and the extra type-check
-        // cost outweighs the savings at the small-to-medium sizes typical
-        // for this extension.
+        // avoids the temp-list allocation + second pass below.
         // Stryker disable once Block: redundant fast-path — the generic slow path below produces the same removal count and final set contents. Optimization only (skips temp-list allocation), not observable behaviour.
         if (source is HashSet<T> set)
         {
@@ -434,10 +437,15 @@ public static class ICollectionExtensions
             return set.RemoveWhere(predicate.Invoke);
         }
 
-        // Materialise matches before mutating so the underlying collection
-        // can be modified safely without invalidating the enumerator.
-        // Using Where + ToList here keeps Sonar S3267 happy and reads
-        // closer to the intent than the manual filter loop.
+        // An IList<T> is updated by position, so the item removed is the one that matched,
+        // not the first item Equals to it (#307).
+        if (source is IList<T> list)
+        {
+            return RemoveWhereByIndex(list, predicate);
+        }
+
+        // Any other collection: materialise the matches before mutating so the
+        // enumerator is not invalidated, then remove each one through ICollection<T>.Remove.
         var toRemove = source.Where(predicate).ToList();
         foreach (var item in toRemove)
         {
@@ -445,6 +453,64 @@ public static class ICollectionExtensions
         }
 
         return toRemove.Count;
+    }
+
+
+
+    private static int RemoveWhereByIndex<T>(IList<T> list, Func<T, bool> predicate)
+    {
+        // Evaluate the predicate for every item first, so a throwing predicate leaves the list
+        // unchanged (List<T>.RemoveAll would leave it half-compacted).
+        var matches = new List<int>();
+        for (var i = 0; i < list.Count; i++)
+        {
+            if (predicate(list[i]))
+            {
+                matches.Add(i);
+            }
+        }
+
+        if (matches.Count == 0)
+        {
+            return 0;
+        }
+
+        if (list is List<T> concrete)
+        {
+            CompactList(concrete, matches);
+            return matches.Count;
+        }
+
+        // Remove in ascending order so a collection that raises change notifications reports
+        // them in the same order as before; each earlier removal shifts later indices down by one.
+        for (var k = 0; k < matches.Count; k++)
+        {
+            list.RemoveAt(matches[k] - k);
+        }
+
+        return matches.Count;
+    }
+
+
+
+    private static void CompactList<T>(List<T> list, List<int> matches)
+    {
+        // One O(n) pass: copy every kept item down over the removed ones, then trim the tail.
+        var write = matches[0];
+        var next = 1;
+        for (var read = matches[0] + 1; read < list.Count; read++)
+        {
+            if (next < matches.Count && matches[next] == read)
+            {
+                next++;
+                continue;
+            }
+
+            list[write] = list[read];
+            write++;
+        }
+
+        list.RemoveRange(write, list.Count - write);
     }
 
 

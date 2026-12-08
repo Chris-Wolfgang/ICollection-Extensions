@@ -919,6 +919,210 @@ public class ICollectionExtensionsTests
 
 
     [Fact]
+    public void RemoveWhere_when_source_is_ReadOnly_and_nothing_matches_returns_zero()
+    {
+        ICollection<int> source =
+            new ReadOnlyCollection<int>(new List<int> { 1, 2 });
+
+        Assert.Equal(0, source.RemoveWhere(_ => false));
+    }
+
+
+
+    [Fact]
+    public void RemoveWhere_when_source_is_an_array_and_an_item_matches_throws_NotSupportedException()
+    {
+        ICollection<int> source = new[] { 1, 2 };
+
+        Assert.Throws<NotSupportedException>(() => source.RemoveWhere(x => x == 2));
+    }
+
+
+
+    [Fact]
+    public void RemoveWhere_when_source_is_List_removes_the_matched_item_not_an_equal_one()
+    {
+        ICollection<KeyedItem> source = new List<KeyedItem>
+        {
+            new(1, "a"),
+            new(1, "b"),
+        };
+
+        var removed = source.RemoveWhere(x => string.Equals(x.Name, "b", StringComparison.Ordinal));
+
+        Assert.Equal(1, removed);
+        Assert.Equal
+        (
+            new[] { "a" },
+            source.Select(x => x.Name).ToArray()
+        );
+    }
+
+
+
+    [Fact]
+    public void RemoveWhere_when_source_is_IList_removes_the_matched_item_not_an_equal_one()
+    {
+        ICollection<KeyedItem> source = new Collection<KeyedItem>
+        {
+            new(1, "a"),
+            new(1, "b"),
+        };
+
+        var removed = source.RemoveWhere(x => string.Equals(x.Name, "b", StringComparison.Ordinal));
+
+        Assert.Equal(1, removed);
+        Assert.Equal
+        (
+            new[] { "a" },
+            source.Select(x => x.Name).ToArray()
+        );
+    }
+
+
+
+    [Fact]
+    public void RemoveWhere_when_source_is_List_removes_scattered_matches_and_keeps_order()
+    {
+        ICollection<int> source = new List<int> { 0, 1, 2, 3, 4, 5, 6, 7 };
+
+        var removed = source.RemoveWhere(x => x is 0 or 2 or 3 or 7);
+
+        Assert.Equal(4, removed);
+        Assert.Equal
+        (
+            new[] { 1, 4, 5, 6 },
+            source.ToArray()
+        );
+    }
+
+
+
+    [Fact]
+    public void RemoveWhere_when_source_is_List_and_matches_end_before_the_last_item_keeps_the_tail()
+    {
+        ICollection<int> source = new List<int> { 0, 1, 2, 3 };
+
+        var removed = source.RemoveWhere(x => x == 1);
+
+        Assert.Equal(1, removed);
+        Assert.Equal
+        (
+            new[] { 0, 2, 3 },
+            source.ToArray()
+        );
+    }
+
+
+
+    [Fact]
+    public void RemoveWhere_when_source_is_IList_removes_scattered_matches_and_keeps_order()
+    {
+        ICollection<int> source = new Collection<int> { 0, 1, 2, 3, 4, 5, 6, 7 };
+
+        var removed = source.RemoveWhere(x => x is 0 or 2 or 3 or 7);
+
+        Assert.Equal(4, removed);
+        Assert.Equal
+        (
+            new[] { 1, 4, 5, 6 },
+            source.ToArray()
+        );
+    }
+
+
+
+    [Fact]
+    public void RemoveWhere_when_source_is_List_and_predicate_throws_leaves_source_unchanged()
+    {
+        ICollection<int> source = new List<int> { 0, 1, 2, 3 };
+
+        Assert.Throws<InvalidOperationException>
+        (
+            () => source.RemoveWhere(x => x == 3 ? throw new InvalidOperationException() : x == 1)
+        );
+        Assert.Equal
+        (
+            new[] { 0, 1, 2, 3 },
+            source.ToArray()
+        );
+    }
+
+
+
+    [Fact]
+    public void RemoveWhere_when_source_is_IList_and_predicate_throws_leaves_source_unchanged()
+    {
+        ICollection<int> source = new Collection<int> { 0, 1, 2, 3 };
+
+        Assert.Throws<InvalidOperationException>
+        (
+            () => source.RemoveWhere(x => x == 3 ? throw new InvalidOperationException() : x == 1)
+        );
+        Assert.Equal
+        (
+            new[] { 0, 1, 2, 3 },
+            source.ToArray()
+        );
+    }
+
+
+
+    [Fact]
+    public void RemoveWhere_when_source_is_ObservableCollection_raises_removals_in_ascending_order()
+    {
+        var observable = new ObservableCollection<int> { 0, 1, 2, 3 };
+        var removedValues = new List<int>();
+        observable.CollectionChanged += (_, e) => removedValues.Add((int)e.OldItems![0]!);
+
+        ((ICollection<int>)observable).RemoveWhere(x => x is 1 or 3);
+
+        Assert.Equal
+        (
+            new[] { 1, 3 },
+            removedValues.ToArray()
+        );
+    }
+
+
+
+    /// <summary>
+    /// Two instances are equal when their <see cref="Id"/> matches, whatever their
+    /// <see cref="Name"/>: used to tell removal by position from removal by equality (#307).
+    /// </summary>
+    [System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+    private sealed class KeyedItem : IEquatable<KeyedItem>
+    {
+        public KeyedItem(int id, string name)
+        {
+            Id = id;
+            Name = name;
+        }
+
+
+
+        public int Id { get; }
+
+
+
+        public string Name { get; }
+
+
+
+        public bool Equals(KeyedItem? other) => other is not null && other.Id == Id;
+
+
+
+        public override bool Equals(object? obj) => Equals(obj as KeyedItem);
+
+
+
+        public override int GetHashCode() => Id;
+    }
+
+
+
+    [Fact]
     public void ReplaceAll_when_source_is_ReadOnly_throws_NotSupportedException()
     {
         ICollection<int> source =
