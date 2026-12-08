@@ -10,6 +10,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 <!-- Not edited by hand: `scripts/changelog.ps1 assemble` builds each release section from
      changelog/unreleased/ fragments (see changelog/unreleased/README.md). -->
 
+## [0.4.1] - 2026-12-08
+
+### Fixed
+
+- `RemoveWhere` on an `IList<T>` (including `List<T>`) now removes exactly the items the predicate matched, by position. Before, it removed the first item *equal* to each match, so a list holding distinct items that compare equal could lose the wrong one. On a `List<T>` the removal is now a single O(n) pass instead of O(n²). The predicate is evaluated for every item before anything is removed, so a throwing predicate leaves the collection unchanged. (#307)
+
+### Internal
+
+- `PackageValidationBaselineVersion` advances to 0.4.0 now that the release is on the NuGet CDN, so the next release validates its API surface against what actually shipped. (#468)
+- `RemoveWhere` on an `IList<T>` allocates its list of matched indices only when the first item matches, so a call that removes nothing allocates nothing. (#473)
+
 ## [0.4.0] - 2026-12-07
 
 ### Added
@@ -198,7 +209,8 @@ Initial public NuGet release.
 - README content packaged into the NuGet `.nupkg` so it renders on the
   package's nuget.org page.
 
-[Unreleased]: https://github.com/Chris-Wolfgang/ICollection-Extensions/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/Chris-Wolfgang/ICollection-Extensions/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/Chris-Wolfgang/ICollection-Extensions/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/Chris-Wolfgang/ICollection-Extensions/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/Chris-Wolfgang/ICollection-Extensions/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/Chris-Wolfgang/ICollection-Extensions/compare/v0.2.0...v0.3.0
