@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 <!-- Not edited by hand: `scripts/changelog.ps1 assemble` builds each release section from
      changelog/unreleased/ fragments (see changelog/unreleased/README.md). -->
 
-## [0.5.0] - 2026-12-08
+## [0.4.1] - 2026-12-08
 
 ### Fixed
 
@@ -209,7 +209,8 @@ Initial public NuGet release.
 - README content packaged into the NuGet `.nupkg` so it renders on the
   package's nuget.org page.
 
-[Unreleased]: https://github.com/Chris-Wolfgang/ICollection-Extensions/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/Chris-Wolfgang/ICollection-Extensions/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/Chris-Wolfgang/ICollection-Extensions/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/Chris-Wolfgang/ICollection-Extensions/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/Chris-Wolfgang/ICollection-Extensions/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/Chris-Wolfgang/ICollection-Extensions/compare/v0.2.0...v0.3.0
