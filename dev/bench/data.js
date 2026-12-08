@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796749975792,
+  "lastUpdate": 1796755660618,
   "repoUrl": "https://github.com/Chris-Wolfgang/ICollection-Extensions",
   "entries": {
     "BenchmarkDotNet": [
@@ -2554,6 +2554,138 @@ window.BENCHMARK_DATA = {
             "value": 27835.25355021159,
             "unit": "ns",
             "range": "± 111.52163451112442"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com",
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "c864928277b86d860e3a2b515c4e3089846bd813",
+          "message": "perf: RemoveWhere allocates its index list only on the first match (#473)\n\nA call whose predicate matches nothing on an IList<T> now allocates nothing;\npinned by a new AllocationTests case.\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-08T13:43:17-05:00",
+          "tree_id": "b947656d3b3fc7a553e9ca2f71b4067aa1b5dacd",
+          "url": "https://github.com/Chris-Wolfgang/ICollection-Extensions/commit/c864928277b86d860e3a2b515c4e3089846bd813"
+        },
+        "date": 1796755658362,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.AddRange_fast_path_List_target",
+            "value": 1061.2988656361897,
+            "unit": "ns",
+            "range": "± 2.782856356011811"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.AddRange_slow_path_LinkedList_target",
+            "value": 10708.137090047201,
+            "unit": "ns",
+            "range": "± 248.11344661823532"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.IsEmpty_on_empty_collection",
+            "value": 0.029165662825107574,
+            "unit": "ns",
+            "range": "± 0.050516409849509156"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.IsEmpty_on_nonempty_collection",
+            "value": 0.0024760874609152475,
+            "unit": "ns",
+            "range": "± 0.0021223561414629986"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.IsNotEmpty_on_empty_collection",
+            "value": 0.007968520124753317,
+            "unit": "ns",
+            "range": "± 0.00846179915932493"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.IsNotEmpty_on_nonempty_collection",
+            "value": 0.0033364519476890564,
+            "unit": "ns",
+            "range": "± 0.0031251576939700506"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.RemoveRange_List_target",
+            "value": 24918.718760172527,
+            "unit": "ns",
+            "range": "± 230.66784451152378"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.RemoveRange_LinkedList_target",
+            "value": 14477.840235392252,
+            "unit": "ns",
+            "range": "± 765.7169437599706"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.AddRangeIf_all_match",
+            "value": 2420.268067677816,
+            "unit": "ns",
+            "range": "± 6.683527472531275"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.AddRangeIf_none_match",
+            "value": 694.6014439264933,
+            "unit": "ns",
+            "range": "± 4.681560898862478"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.RemoveWhere_fast_path_HashSet_target",
+            "value": 7964.086507161458,
+            "unit": "ns",
+            "range": "± 83.47986892162768"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.RemoveWhere_slow_path_List_target",
+            "value": 2649.606057484945,
+            "unit": "ns",
+            "range": "± 12.479274208709928"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.ReplaceAll_List_target",
+            "value": 1194.7417647043865,
+            "unit": "ns",
+            "range": "± 13.234962755899938"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.ReplaceAll_LinkedList_target",
+            "value": 24165.719685872395,
+            "unit": "ns",
+            "range": "± 298.73469809507367"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.AddIfNotContains_single_fast_path_HashSet_target",
+            "value": 7686.710703531901,
+            "unit": "ns",
+            "range": "± 49.48411778554735"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.AddIfNotContains_single_slow_path_List_target",
+            "value": 22949.239756266277,
+            "unit": "ns",
+            "range": "± 39.76396714358956"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.AddIfNotContains_many_HashSet_target",
+            "value": 10141.695279439291,
+            "unit": "ns",
+            "range": "± 216.78645542102888"
+          },
+          {
+            "name": "Wolfgang.Extensions.ICollection.Benchmarks.ICollectionExtensionsBenchmarks.AddIfNotContains_many_List_target",
+            "value": 24862.143971761066,
+            "unit": "ns",
+            "range": "± 497.71591587641024"
           }
         ]
       }
