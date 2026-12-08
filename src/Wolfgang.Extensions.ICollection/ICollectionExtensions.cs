@@ -460,19 +460,17 @@ public static class ICollectionExtensions
     private static int RemoveWhereByIndex<T>(IList<T> list, Func<T, bool> predicate)
     {
         // Evaluate the predicate for every item first, so a throwing predicate leaves the list
-        // unchanged (List<T>.RemoveAll would leave it half-compacted). The index list is only
-        // allocated on the first match, so a call that removes nothing allocates nothing.
-        List<int>? matches = null;
+        // unchanged (List<T>.RemoveAll would leave it half-compacted).
+        var matches = new List<int>();
         for (var i = 0; i < list.Count; i++)
         {
             if (predicate(list[i]))
             {
-                matches ??= new List<int>();
                 matches.Add(i);
             }
         }
 
-        if (matches is null)
+        if (matches.Count == 0)
         {
             return 0;
         }
