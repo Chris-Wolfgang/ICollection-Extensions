@@ -12,11 +12,12 @@ namespace Wolfgang.Extensions.ICollection.Tests.Unit;
 /// </summary>
 /// <remarks>
 /// Zero-allocation contract (every other method allocates by design: an enumerator over
-/// <c>items</c>, a self-aliasing snapshot, or the temporary match list in <c>RemoveWhere</c>):
+/// <c>items</c>, a self-aliasing snapshot, or the temporary match list in <c>RemoveWhere</c> once something matches):
 /// <list type="bullet">
 /// <item><description><c>IsEmpty</c> and <c>IsNotEmpty</c> on any receiver: a single <c>Count</c> read.</description></item>
 /// <item><description><c>AddIfNotContains(T)</c> on an <see cref="ISet{T}"/>: one <c>ISet.Add</c> call.</description></item>
 /// <item><description><c>AddIfNotContains(T)</c> on a <see cref="List{T}"/> with spare capacity, or when the item is already present.</description></item>
+/// <item><description><c>RemoveWhere</c> on an <see cref="IList{T}"/> when the predicate matches nothing: the index list is allocated on the first match.</description></item>
 /// </list>
 /// Each test warms the call up first so JIT work is not counted, then measures
 /// <see cref="Iterations"/> calls. The budget is less than one byte per call: a one-off runtime
@@ -90,6 +91,20 @@ public class AllocationTests
 
         AssertNoPerCallAllocation(allocated);
         Assert.Equal(WarmUpCalls + Iterations, list.Count);
+    }
+
+
+
+    [Fact]
+    public void RemoveWhere_when_source_is_List_and_nothing_matches_allocates_nothing()
+    {
+        ICollection<int> source = new List<int> { 1, 2, 3 };
+        Func<int, bool> predicate = x => x < 0;
+
+        var allocated = MeasureAllocatedBytes(() => source.RemoveWhere(predicate) == 0);
+
+        AssertNoPerCallAllocation(allocated);
+        Assert.Equal(3, source.Count);
     }
 
 
