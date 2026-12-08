@@ -1,23 +1,23 @@
 Summary
-  Generated on: 12/7/2026 - 11:36:35 PM
-  Coverage date: 12/7/2026 - 11:36:31 PM - 12/7/2026 - 11:36:34 PM
+  Generated on: 12/8/2026 - 7:18:53 PM
+  Coverage date: 12/8/2026 - 7:18:49 PM - 12/8/2026 - 7:18:51 PM
   Parser: MultiReport (4x Cobertura)
   Assemblies: 5
   Classes: 12
   Files: 11
   Line coverage: 100%
-  Covered lines: 914
+  Covered lines: 1037
   Uncovered lines: 0
-  Coverable lines: 914
-  Total lines: 2810
-  Branch coverage: 88.2% (113 of 128)
-  Covered branches: 113
-  Total branches: 128
-  Method coverage: 100% (148 of 148)
-  Full method coverage: 100% (148 of 148)
-  Covered methods: 148
-  Fully covered methods: 148
-  Total methods: 148
+  Coverable lines: 1037
+  Total lines: 3097
+  Branch coverage: 90.9% (151 of 166)
+  Covered branches: 151
+  Total branches: 166
+  Method coverage: 100% (161 of 161)
+  Full method coverage: 100% (161 of 161)
+  Covered methods: 161
+  Fully covered methods: 161
+  Total methods: 161
 
 Wolfgang.Extensions.ICollection                                               100%
   Wolfgang.Extensions.ICollection.ICollectionExtensions                       100%

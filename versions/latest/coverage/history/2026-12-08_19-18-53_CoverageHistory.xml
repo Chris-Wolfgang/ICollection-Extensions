@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<coverage version="1.0" date="2026-12-08_19-18-53" tag="">
+  <assembly name="Wolfgang.Extensions.ICollection">
+    <class name="Wolfgang.Extensions.ICollection.ICollectionExtensions" coveredlines="94" coverablelines="94" totallines="677" coveredbranches="78" totalbranches="78" coveredcodeelements="11" fullcoveredcodeelements="11" totalcodeelements="11" />
+  </assembly>
+  <assembly name="Wolfgang.Extensions.ICollection.Tests.Concurrency">
+    <class name="Wolfgang.Extensions.ICollection.Tests.Concurrency.ConcurrencyStressTests" coveredlines="76" coverablelines="76" totallines="162" coveredbranches="13" totalbranches="16" coveredcodeelements="7" fullcoveredcodeelements="7" totalcodeelements="7" />
+  </assembly>
+  <assembly name="Wolfgang.Extensions.ICollection.Tests.DocExamples">
+    <class name="Wolfgang.Extensions.ICollection.Tests.DocExamples.DocExample" coveredlines="21" coverablelines="21" totallines="202" coveredbranches="0" totalbranches="0" coveredcodeelements="8" fullcoveredcodeelements="8" totalcodeelements="8" />
+    <class name="Wolfgang.Extensions.ICollection.Tests.DocExamples.DocExampleCompiler" coveredlines="35" coverablelines="35" totallines="93" coveredbranches="0" totalbranches="0" coveredcodeelements="3" fullcoveredcodeelements="3" totalcodeelements="3" />
+    <class name="Wolfgang.Extensions.ICollection.Tests.DocExamples.DocExampleSource" coveredlines="45" coverablelines="45" totallines="202" coveredbranches="21" totalbranches="22" coveredcodeelements="5" fullcoveredcodeelements="5" totalcodeelements="5" />
+    <class name="Wolfgang.Extensions.ICollection.Tests.DocExamples.DocExampleTests" coveredlines="29" coverablelines="29" totallines="87" coveredbranches="0" totalbranches="0" coveredcodeelements="6" fullcoveredcodeelements="6" totalcodeelements="6" />
+  </assembly>
+  <assembly name="Wolfgang.Extensions.ICollection.Tests.Fuzz">
+    <class name="Wolfgang.Extensions.ICollection.Tests.Fuzz.FuzzProperties" coveredlines="104" coverablelines="104" totallines="206" coveredbranches="10" totalbranches="20" coveredcodeelements="12" fullcoveredcodeelements="12" totalcodeelements="12" />
+    <class name="Wolfgang.Extensions.ICollection.Tests.Fuzz.FuzzReplay" coveredlines="20" coverablelines="20" totallines="76" coveredbranches="4" totalbranches="4" coveredcodeelements="5" fullcoveredcodeelements="5" totalcodeelements="5" />
+    <class name="Wolfgang.Extensions.ICollection.Tests.Fuzz.FuzzReplayTests" coveredlines="43" coverablelines="43" totallines="85" coveredbranches="1" totalbranches="2" coveredcodeelements="4" fullcoveredcodeelements="4" totalcodeelements="4" />
+  </assembly>
+  <assembly name="Wolfgang.Extensions.ICollection.Tests.Unit">
+    <class name="Wolfgang.Extensions.ICollection.Tests.Unit.AllocationTests" coveredlines="37" coverablelines="37" totallines="136" coveredbranches="4" totalbranches="4" coveredcodeelements="8" fullcoveredcodeelements="8" totalcodeelements="8" />
+    <class name="Wolfgang.Extensions.ICollection.Tests.Unit.CultureInvarianceTests" coveredlines="76" coverablelines="76" totallines="150" coveredbranches="0" totalbranches="0" coveredcodeelements="7" fullcoveredcodeelements="7" totalcodeelements="7" />
+    <class name="Wolfgang.Extensions.ICollection.Tests.Unit.ICollectionExtensionsTests" coveredlines="457" coverablelines="457" totallines="1223" coveredbranches="20" totalbranches="20" coveredcodeelements="85" fullcoveredcodeelements="85" totalcodeelements="85" />
+  </assembly>
+</coverage>

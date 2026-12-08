@@ -1,0 +1,42 @@
+Summary
+  Generated on: 12/8/2026 - 7:18:53 PM
+  Coverage date: 12/8/2026 - 7:18:49 PM - 12/8/2026 - 7:18:51 PM
+  Parser: MultiReport (4x Cobertura)
+  Assemblies: 5
+  Classes: 12
+  Files: 11
+  Line coverage: 100%
+  Covered lines: 1037
+  Uncovered lines: 0
+  Coverable lines: 1037
+  Total lines: 3097
+  Branch coverage: 90.9% (151 of 166)
+  Covered branches: 151
+  Total branches: 166
+  Method coverage: 100% (161 of 161)
+  Full method coverage: 100% (161 of 161)
+  Covered methods: 161
+  Fully covered methods: 161
+  Total methods: 161
+
+Wolfgang.Extensions.ICollection                                               100%
+  Wolfgang.Extensions.ICollection.ICollectionExtensions                       100%
+
+Wolfgang.Extensions.ICollection.Tests.Concurrency                             100%
+  Wolfgang.Extensions.ICollection.Tests.Concurrency.ConcurrencyStressTests    100%
+
+Wolfgang.Extensions.ICollection.Tests.DocExamples                             100%
+  Wolfgang.Extensions.ICollection.Tests.DocExamples.DocExample                100%
+  Wolfgang.Extensions.ICollection.Tests.DocExamples.DocExampleCompiler        100%
+  Wolfgang.Extensions.ICollection.Tests.DocExamples.DocExampleSource          100%
+  Wolfgang.Extensions.ICollection.Tests.DocExamples.DocExampleTests           100%
+
+Wolfgang.Extensions.ICollection.Tests.Fuzz                                    100%
+  Wolfgang.Extensions.ICollection.Tests.Fuzz.FuzzProperties                   100%
+  Wolfgang.Extensions.ICollection.Tests.Fuzz.FuzzReplay                       100%
+  Wolfgang.Extensions.ICollection.Tests.Fuzz.FuzzReplayTests                  100%
+
+Wolfgang.Extensions.ICollection.Tests.Unit                                    100%
+  Wolfgang.Extensions.ICollection.Tests.Unit.AllocationTests                  100%
+  Wolfgang.Extensions.ICollection.Tests.Unit.CultureInvarianceTests           100%
+  Wolfgang.Extensions.ICollection.Tests.Unit.ICollectionExtensionsTests       100%

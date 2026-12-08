@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Introduction | Wolfgang.Extensions.ICollection Documentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Introduction | Wolfgang.Extensions.ICollection Documentation ">
+      
+      
+      <link rel="icon" href="../favicon.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Chris-Wolfgang/ICollection-Extensions/blob/v0.4.1/docfx_project/docs/introduction.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Wolfgang.Extensions.ICollection">
+            Wolfgang.Extensions.ICollection
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="introduction">Introduction</h1>
+
+<h2 id="welcome-to-wolfgangextensionsicollection">Welcome to Wolfgang.Extensions.ICollection</h2>
+<p>Wolfgang.Extensions.ICollection is a focused .NET library that provides extension methods for the <code>ICollection&lt;T&gt;</code> interface. The library aims to fill gaps in the .NET BCL by providing convenient bulk operation methods, presence checks, and conditional add/remove primitives that are missing from the base <code>ICollection&lt;T&gt;</code> interface.</p>
+<h2 id="the-problem">The Problem</h2>
+<p>While <code>List&lt;T&gt;</code> provides helpful methods like <code>AddRange()</code>, these methods are not available on the <code>ICollection&lt;T&gt;</code> interface that many collection types implement. This forces developers to either:</p>
+<ol>
+<li>Write repetitive <code>foreach</code> loops to add, remove, filter, or test multiple items</li>
+<li>Cast collections to specific types (losing abstraction)</li>
+<li>Create their own extension methods in every project</li>
+</ol>
+<h2 id="the-solution">The Solution</h2>
+<p>This library provides well-tested, documented extension methods that work with any <code>ICollection&lt;T&gt;</code> implementation, maintaining the abstraction level while providing the convenience of bulk operations.</p>
+<h2 id="core-philosophy">Core Philosophy</h2>
+<ul>
+<li><strong>Simplicity First</strong> — Small, focused API that does the things the BCL leaves out</li>
+<li><strong>Zero Dependencies</strong> — No external runtime dependencies</li>
+<li><strong>Type Safety</strong> — Fully generic methods that preserve type information</li>
+<li><strong>Behavioral Consistency</strong> — Respects the underlying collection's behavior and constraints; uses native fast paths (<code>HashSet&lt;T&gt;.RemoveWhere</code>, <code>ISet&lt;T&gt;.Add</code>, <code>List&lt;T&gt;</code> capacity pre-allocation) when they exist</li>
+</ul>
+<h2 id="supported-collections">Supported Collections</h2>
+<p>The extension methods work with any type implementing <code>ICollection&lt;T&gt;</code>, including:</p>
+<ul>
+<li><strong><code>List&lt;T&gt;</code></strong> — Standard generic list (and the target of the <code>AddRange</code> capacity pre-allocation fast path)</li>
+<li><strong><code>HashSet&lt;T&gt;</code></strong> — Unordered set of unique elements (used by the <code>RemoveWhere</code> and <code>AddIfNotContains</code> fast paths)</li>
+<li><strong><code>SortedSet&lt;T&gt;</code></strong> — Sorted set (also covered by the <code>ISet&lt;T&gt;</code> fast path for <code>AddIfNotContains</code>)</li>
+<li><strong><code>LinkedList&lt;T&gt;</code></strong> — Doubly-linked list</li>
+<li><strong><code>Collection&lt;T&gt;</code></strong> — Base class for generic collections</li>
+<li><strong><code>ObservableCollection&lt;T&gt;</code></strong> — Collection with change notifications</li>
+<li><strong>Arrays</strong> — <code>T[]</code> implements <code>ICollection&lt;T&gt;</code> (read-only / fixed-size); query methods (<code>IsEmpty</code>, <code>IsNotEmpty</code>) work; mutating methods throw <code>NotSupportedException</code> cleanly</li>
+<li><strong>Custom implementations</strong> — Any class implementing <code>ICollection&lt;T&gt;</code></li>
+</ul>
+<h2 id="target-frameworks">Target Frameworks</h2>
+<p>Wolfgang.Extensions.ICollection supports a broad set of modern .NET TFMs:</p>
+<ul>
+<li><strong><code>.NET Standard 2.0</code></strong> — covers <code>.NET Framework 4.6.1+</code>, <code>.NET Core 2.0+</code>, Mono, Xamarin</li>
+<li><strong><code>.NET Standard 2.1</code></strong> — picks up the BCL improvements available since 2019</li>
+<li><strong><code>.NET 8.0</code></strong> — LTS</li>
+<li><strong><code>.NET 9.0</code></strong> — STS; Microsoft support ended in May 2026 (the target is still shipped, and <code>net8.0</code> assets would serve it anyway)</li>
+<li><strong><code>.NET 10.0</code></strong> — LTS</li>
+<li><strong><code>.NET 11.0</code></strong> — STS, the latest release</li>
+</ul>
+<h2 id="whats-included">What's Included</h2>
+<h3 id="bulk-additions">Bulk additions</h3>
+<ul>
+<li><strong><code>AddRange(this ICollection&lt;T&gt;, IEnumerable&lt;T&gt;)</code></strong> — appends every item; pre-allocates capacity when the target is a <code>List&lt;T&gt;</code> and <code>items</code> exposes <code>Count</code> (implements <code>ICollection&lt;T&gt;</code>).</li>
+<li><strong><code>AddRangeIf(this ICollection&lt;T&gt;, IEnumerable&lt;T&gt;, Func&lt;T, bool&gt;)</code></strong> — appends items that satisfy a predicate.</li>
+<li><strong><code>AddIfNotContains(this ICollection&lt;T&gt;, T) -&gt; bool</code></strong> — adds a single item only if it's not already present; returns whether the add happened. Uses <code>ISet&lt;T&gt;.Add</code> as a single-lookup fast path for set consumers.</li>
+<li><strong><code>AddIfNotContains(this ICollection&lt;T&gt;, IEnumerable&lt;T&gt;) -&gt; int</code></strong> — bulk overload; returns the count actually added.</li>
+</ul>
+<h3 id="bulk-removals">Bulk removals</h3>
+<ul>
+<li><strong><code>RemoveRange(this ICollection&lt;T&gt;, IEnumerable&lt;T&gt;)</code></strong> — removes one occurrence of each listed item.</li>
+<li><strong><code>RemoveWhere(this ICollection&lt;T&gt;, Func&lt;T, bool&gt;) -&gt; int</code></strong> — removes every item matching the predicate; returns the count removed. Uses <code>HashSet&lt;T&gt;.RemoveWhere</code> as a fast path for <code>HashSet&lt;T&gt;</code> consumers; safe for every other <code>ICollection&lt;T&gt;</code>.</li>
+<li><strong><code>ReplaceAll(this ICollection&lt;T&gt;, IEnumerable&lt;T&gt;)</code></strong> — clears the collection then appends every item from the new sequence.</li>
+</ul>
+<h3 id="presence-checks">Presence checks</h3>
+<ul>
+<li><strong><code>IsEmpty(this ICollection&lt;T&gt;) -&gt; bool</code></strong> — <code>true</code> when <code>Count == 0</code>.</li>
+<li><strong><code>IsNotEmpty(this ICollection&lt;T&gt;) -&gt; bool</code></strong> — <code>true</code> when <code>Count &gt; 0</code>.</li>
+</ul>
+<p><strong>Features common to every method:</strong></p>
+<ul>
+<li>Null-safe (throws <code>ArgumentNullException</code> for null parameters)</li>
+<li>Self-aliasing safe (<code>list.AddRange(list)</code> and friends are guarded against the BCL's mutate-during-enumerate contract)</li>
+<li>Read-only-aware (throws <code>NotSupportedException</code> for read-only or fixed-size collections, surfacing the underlying type's own contract)</li>
+<li>Fully documented with XML comments and examples</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><strong><a href="getting-started.html">Getting Started</a></strong> — Install the package and write your first code</li>
+<li><strong><a href="../api/index.html">API Documentation</a></strong> — Explore the complete API reference</li>
+<li><strong><a href="https://github.com/Chris-Wolfgang/ICollection-Extensions">GitHub Repository</a></strong> — View source code and contribute</li>
+</ul>
+<h2 id="license">License</h2>
+<p>This project is licensed under the MIT License, making it free to use in both open-source and commercial projects.</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/Chris-Wolfgang/ICollection-Extensions/blob/v0.4.1/docfx_project/docs/introduction.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Made with DocFX <script>(function(){var r='/';if(window.location.hostname.endsWith('.github.io')){var s=window.location.pathname.split('/').filter(Boolean);if(s.length)r='/'+s[0]+'/';}var t=document.createElement('script');t.src=r+'public/version-picker.js';t.async=true;document.head.appendChild(t);})();</script>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
